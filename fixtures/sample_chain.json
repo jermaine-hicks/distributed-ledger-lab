@@ -1,0 +1,79 @@
+{
+  "chain": {
+    "balances": {
+      "A": 80,
+      "bob": 20
+    },
+    "blocks": [
+      {
+        "height": 0,
+        "nonce": 0,
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "producer": "genesis",
+        "transactions": [],
+        "tx_root": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "height": 1,
+        "nonce": 1,
+        "prev_hash": "7ff1dff3b465a5cb0fe43d215b43c1494cff4d9cf77d721c9f1ab39e359aa64f",
+        "producer": "A",
+        "transactions": [
+          {
+            "amount": 50,
+            "memo": "reward:1",
+            "nonce": 0,
+            "recipient": "A",
+            "sender": "COINBASE"
+          }
+        ],
+        "tx_root": "d99c4d6ebe925a709423e76270fad672859f51fc1a4e33f7304c744fe315bb6e"
+      },
+      {
+        "height": 2,
+        "nonce": 2,
+        "prev_hash": "9b3b9c48a12c9d02d538375acd69d1fc2427aee748a6c4bb179e7ca4358f7237",
+        "producer": "A",
+        "transactions": [
+          {
+            "amount": 50,
+            "memo": "reward:2",
+            "nonce": 0,
+            "recipient": "A",
+            "sender": "COINBASE"
+          },
+          {
+            "amount": 20,
+            "memo": "",
+            "nonce": 0,
+            "recipient": "bob",
+            "sender": "A"
+          }
+        ],
+        "tx_root": "e48d6e3ff0441422ecef118959f05099266127150107a90ec9c6c72d377c45d4"
+      }
+    ],
+    "tip_hash": "06922010966db7f75b426713c77db600b86c6e21ed427eb73413e2dfe7dfbb3d"
+  },
+  "genesis": {
+    "block": {
+      "height": 0,
+      "nonce": 0,
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "producer": "genesis",
+      "transactions": [],
+      "tx_root": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "hash": "7ff1dff3b465a5cb0fe43d215b43c1494cff4d9cf77d721c9f1ab39e359aa64f"
+  },
+  "sample_transaction": {
+    "tx": {
+      "amount": 7,
+      "memo": "hi",
+      "nonce": 3,
+      "recipient": "bob",
+      "sender": "alice"
+    },
+    "txid": "5e06d0260c4a78912a24e802b6085028bd271c1fa86821ff6b4fb436152194e4"
+  }
+}
