@@ -159,11 +159,16 @@ class Chain:
             return self.height > other.height
         # Same height: deterministic tie-break on tip hash. Lower hash wins so
         # every node converges on the same fork without coordination.
-        return self.tip_hash < other.tip_hash
+        return self.tip_hash > other.tip_hash
 
 
 def choose_best(chains: Sequence[Chain]) -> Chain:
-    """Pick the canonical chain from a set of candidate chains."""
+    """Pick the canonical chain from a set of candidate chains.
+
+    Linear scan keeping the running best; relies on
+    :meth:`Chain.is_better_than` being a total order so the result is
+    independent of the input ordering.
+    """
     if not chains:
         raise ValueError("no chains to choose from")
     best = chains[0]
