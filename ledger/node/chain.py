@@ -159,7 +159,7 @@ class Chain:
             return self.height > other.height
         # Same height: deterministic tie-break on tip hash. Lower hash wins so
         # every node converges on the same fork without coordination.
-        return self.tip_hash > other.tip_hash
+        return self.tip_hash < other.tip_hash
 
 
 def choose_best(chains: Sequence[Chain]) -> Chain:
