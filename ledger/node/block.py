@@ -79,6 +79,19 @@ class Block:
     def recompute_tx_root(self) -> str:
         return _tx_root(self.transactions)
 
+    def txids(self) -> List[str]:
+        return [tx.txid for tx in self.transactions]
+
+    def merkle_root(self) -> str:
+        """Proper binary Merkle root over this block's txids.
+
+        Distinct from ``tx_root`` (a cheap folded hash used in the header);
+        this is the root a light client uses together with an inclusion proof.
+        """
+        from .merkle import merkle_root
+
+        return merkle_root(self.txids())
+
 
 def genesis_block() -> Block:
     """The canonical genesis block shared by every node in the network."""

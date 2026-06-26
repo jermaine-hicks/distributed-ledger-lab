@@ -21,6 +21,9 @@ from .chain import Chain
 from .mempool import Mempool
 from .node import Node
 from .network import Network
+from .merkle import merkle_root, merkle_proof, verify_proof
+from .serialize import chain_to_dict, chain_from_dict, chain_to_json, chain_from_json
+from .simulation import Simulation
 
 __all__ = [
     "sha256_hex",
@@ -32,4 +35,12 @@ __all__ = [
     "Mempool",
     "Node",
     "Network",
+    "merkle_root",
+    "merkle_proof",
+    "verify_proof",
+    "chain_to_dict",
+    "chain_from_dict",
+    "chain_to_json",
+    "chain_from_json",
+    "Simulation",
 ]
