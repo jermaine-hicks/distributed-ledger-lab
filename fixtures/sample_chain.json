@@ -66,6 +66,31 @@
     },
     "hash": "7ff1dff3b465a5cb0fe43d215b43c1494cff4d9cf77d721c9f1ab39e359aa64f"
   },
+  "merkle": {
+    "leaves": [
+      "6ed4ebdb50e4ce2ffcc5566207f10d6d6cd5503908a9824b9c7831de4c18ce67",
+      "2cc77520142fae9b52d027e241be11bd45ffd0aa97015474e37fed2c2967db10",
+      "476bf41d19af76772555e00689da306db30cb54ec2e4762bd0a2092c7b6b5b14",
+      "6c971bf60626de9f303e0af673750b2b790e28da0956ed6f07bfcee27d21ca71",
+      "fc87e5453cb63dd60e3cfb900d5bcf76157ac43cd7d466398ca59a12c2043db6"
+    ],
+    "proof": [
+      {
+        "sibling": "6c971bf60626de9f303e0af673750b2b790e28da0956ed6f07bfcee27d21ca71",
+        "sibling_is_right": true
+      },
+      {
+        "sibling": "8b05c342e627037537d118f9cc5126a3d0a139c5d2adfb79ae2e5caeaae1dcd6",
+        "sibling_is_right": false
+      },
+      {
+        "sibling": "d36c090fb9791ebe644f1dc053c3767143efdd06b01437a21d392a6b345a698b",
+        "sibling_is_right": true
+      }
+    ],
+    "proof_index": 2,
+    "root": "5ccf2d1dbbdaeb3c2740f1dd576bce389b5ffa8196abd76cc2ff9fbf14549cae"
+  },
   "sample_transaction": {
     "tx": {
       "amount": 7,

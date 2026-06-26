@@ -11,6 +11,7 @@ HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, "..", "ledger"))
 
 from node.block import genesis_block  # noqa: E402
+from node.merkle import merkle_proof, merkle_root  # noqa: E402
 from node.node import Node  # noqa: E402
 from node.transaction import Transaction  # noqa: E402
 
@@ -25,7 +26,19 @@ def build():
     g = genesis_block()
     sample_tx = Transaction("alice", "bob", 7, 3, memo="hi")
 
+    # A standalone Merkle fixture: a set of leaves, the root, and an inclusion
+    # proof for one leaf, so the TS implementation can verify cross-language.
+    leaves = [Transaction("x", "y", i, i).txid for i in range(5)]
+    proof_index = 2
+    merkle_fixture = {
+        "leaves": leaves,
+        "root": merkle_root(leaves),
+        "proof_index": proof_index,
+        "proof": [s.to_dict() for s in merkle_proof(leaves, proof_index)],
+    }
+
     return {
+        "merkle": merkle_fixture,
         "genesis": {
             "block": g.to_dict(),
             "hash": g.hash(),
